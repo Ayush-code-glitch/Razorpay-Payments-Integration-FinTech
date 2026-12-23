@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Mamo | Loan repayments</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Mamo home">
+        <span class="brand-mark" aria-hidden="true">m</span>
+        <span>mamo<span class="brand-period">.</span></span>
+      </a>
+      <span class="topbar-note">Simple finance for small businesses</span>
+      <button class="button button-quiet hidden" id="logout-button" type="button">Sign out</button>
+    </header>
+
+    <main>
+      <section id="auth-panel" class="auth-layout">
+        <div class="intro">
+          <p class="eyebrow">YOUR REPAYMENT SPACE</p>
+          <h1>Keep your business<br>moving forward.</h1>
+          <p class="intro-copy">Make a secure loan repayment and track every payment in one place.</p>
+          <div class="trust-note"><span aria-hidden="true">●</span> Secure checkout powered by Razorpay</div>
+        </div>
+        <div class="card auth-card">
+          <div class="tab-row" role="tablist" aria-label="Account options">
+            <button id="login-tab" class="tab" type="button" role="tab" aria-selected="false">Sign in</button>
+            <button id="register-tab" class="tab active" type="button" role="tab" aria-selected="true">Create account</button>
+          </div>
+          <form id="auth-form">
+            <h2 id="auth-heading">Welcome to Mamo</h2>
+            <p class="muted" id="auth-copy">Create an account to manage your repayments.</p>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+            <p class="field-help">Use at least 12 characters.</p>
+            <button class="button button-primary full-width" id="auth-submit" type="submit">Create account</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="dashboard" class="dashboard hidden">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">PAYMENT CENTRE</p>
+            <h1>Your repayments</h1>
+            <p class="muted">Make a repayment and see your payment history below.</p>
+          </div>
+          <div class="secure-pill"><span aria-hidden="true">●</span> Secure payments</div>
+        </div>
+
+        <div class="content-grid">
+          <section class="card payment-card" aria-labelledby="repayment-heading">
+            <div class="section-icon" aria-hidden="true">₹</div>
+            <h2 id="repayment-heading">Make a repayment</h2>
+            <p class="muted">Enter the amount you want to pay toward your loan.</p>
+            <form id="payment-form">
+              <label for="amount">Amount (INR)</label>
+              <div class="amount-input">
+                <span aria-hidden="true">₹</span>
+                <input id="amount" name="amount" type="number" min="1" max="500000" step="0.01" value="500" required>
+              </div>
+              <p class="field-help">Minimum ₹1 · Maximum ₹5,00,000</p>
+              <button class="button button-primary full-width" id="pay-button" type="submit">Continue to payment <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="secure-copy"><span aria-hidden="true">⌑</span> Your payment details are encrypted and handled by Razorpay.</p>
+          </section>
+
+          <section class="card history-card" aria-labelledby="history-heading">
+            <div class="history-heading">
+              <div>
+                <h2 id="history-heading">Payment history</h2>
+                <p class="muted">Your recent repayment activity.</p>
+              </div>
+              <button id="refresh-history" class="button button-quiet" type="button" aria-label="Refresh payment history">↻</button>
+            </div>
+            <div id="empty-history" class="empty-state">
+              <span class="empty-icon" aria-hidden="true">↗</span>
+              <p>No payments yet</p>
+              <span>Your completed repayments will appear here.</span>
+            </div>
+            <div class="table-wrap">
+              <table class="history-table">
+                <thead>
+                  <tr><th>Payment</th><th>Date</th><th>Status</th><th>Refunds</th><th></th></tr>
+                </thead>
+                <tbody id="history-rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <p id="gateway-note" class="gateway-note hidden">Automated test mode — payments are simulated and no money moves.</p>
+      </section>
+      <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+    </main>
+    <footer><span>© 2026 Mamo Finance</span><span>Payments protected with industry-standard security</span></footer>
+  </body>
+</html>
